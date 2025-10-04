@@ -17,10 +17,7 @@ export const CartSlice = createSlice({
     
     },
     removeItem: (state, action) => {
-        const existingItem = state.items.find(item=> item.name !== action.payload);
-        if(existingItem){
-            state.items.filter(existingItem);
-        }
+        state.items = state.items.filter(item => item.name !== action.payload);
     },
     updateQuantity: (state, action) => {
         const {name,quantity} = action.payload
