@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import BikeDetails from "./BikeDetails";
 import { addItem, removeItem, updateQuantity } from './CartSlice'
 import { useDispatch, useSelector } from 'react-redux';
 
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
-    const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    const [showMotos, setShowMotos] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [selectedBike, setSelectedBike] = useState(null);
     const [addedToCart, setAddedToCart] = useState([]);
+    const [showBikeDetails, setShowBikeDetails] = useState(null); // Estado para pagina de detalhes da moto
     const dispatch = useDispatch();
     const cartItems=useSelector(state => state.cart.items);
     const totalItems = () => {
@@ -16,215 +20,387 @@ function ProductList({ onHomeClick }) {
 
 
 
-    const plantsArray = [
+    const motoArray = [
         {
-            category: "Air Purifying Plants",
-            plants: [
+            category: "Honda",
+            motos: [
                 {
-                    name: "Snake Plant",
-                    image: "https://cdn.pixabay.com/photo/2021/01/22/06/04/snake-plant-5939187_1280.jpg",
-                    description: "Produces oxygen at night, improving air quality.",
-                    cost: "$15"
+                    name: "GL 1800 Gold Wing",
+                    image: "https://www.honda.pt/content/dam/central/motorcycles/colour-picker/touring/goldwing/gl1800_dct_2025/nh-a86m_matte_ballistic_black_metallic/25YM_GL1800_Gold%20Wing_50th%20Anniversary_DCT_NHA86_Black%20Ballistic%20Metallic_Rh-Side.png/_jcr_content/renditions/c2_r.png",
+                    description: "A GL1800 Gold Wing é a moto para as suas viagens",
+                    cost: "$30500",
+                    specs: {
+                        displacement: "1.833 cc",  
+                        engineType: "6 cilindros opostos, 24 válvulas, SOHC, liquid‑cooled",  
+                        maxPower: "93 kW @ 5.500 rpm", 
+                        maxTorque: "170 Nm @ 4.500 rpm", 
+                        seatHeight: "745 mm",
+                        curbWeight: "373 kg", 
+                        fuelCapacity: "21 L",
+                        brakes: {
+                        front: "Discos 320 mm + pinças 6-pistão hidráulicas", 
+                        rear: "Disco 316 mm ventilado com 3-pistão",
+                        },
+                        suspension: {
+                        front: "Double wishbone, curso 110 mm", 
+                        rear: "Pro-Link, pré-carga ajustável, curso 105 mm", 
+                        },
+                        features: [
+                        "Ecrã TFT 7″", 
+                        "Bluetooth áudio, Apple CarPlay / Android Auto", 
+                        "Modos de condução: Tour, Sport, Econ, Rain", 
+                        "Chave inteligente (Smart Key)",  
+                        "Assistente de arranque em subida (Hill Start Assist)", 
+                        "Cruise control", 
+                        "Controlo de pressão dos pneus",
+                        "Bancos aquecidos, punhos aquecidos",   
+                        "Marcha‑atrás (na versão DCT)",
+                        ]
+                    }
                 },
                 {
-                    name: "Spider Plant",
-                    image: "https://cdn.pixabay.com/photo/2018/07/11/06/47/chlorophytum-3530413_1280.jpg",
-                    description: "Filters formaldehyde and xylene from the air.",
-                    cost: "$12"
+                    name: "CBR1000RR‑R Fireblade",
+                    image: "https://www.honda.pt/content/dam/central/motorcycles/colour-picker/supersports/cbr1000rr-r/cbr1000rr-r_sp_2024/r-380_grandprixred/24YM_CBR1000RR-R_FIREBLADE_Studio_GRAND_PRIX_RED_SP_RHS.png/jcr:content/renditions/m_r.png",
+                    description: "A CBR1000RR‑R Fireblade nasceu para correr",
+                    cost: "$23475",
+                    specs: {
+                    displacement: "999 cc",  
+                    engineType: "4 cilindros em linha, DOHC, refrigerado a água" ,
+                    maxPower: "160 kW (≈ 217 cv) @ 14.500 rpm", 
+                    maxTorque: "113 Nm @ 12.500 rpm",
+                    transmission: "6 velocidades, cadeia 16T/44T" ,
+                    brakes: {
+                        front: "2 discos de 330 mm com pinças Brembo Stylema R" , 
+                        rear: "disco de 220 mm com pinça Brembo" 
+                    },
+                    suspension: {
+                        front: "Forquilha Öhlins NPX Smart-EC 43 mm, ajustável" ,
+                        rear: "Amortecedor Pro-Link Öhlins TTX36 S‑EC3.0"
+                    },
+                    seatHeight: "830 mm (32.7 in)" ,
+                    curbWeight: "445 lb ≈ 202 kg" ,
+                    fuelCapacity: "4.4 galões (≈ 16,7 L)",
+                    features: [
+                        "Ecrã TFT 7″", 
+                        "Bluetooth áudio, Apple CarPlay / Android Auto", 
+                        "Modos de condução: Tour, Sport, Econ, Rain", 
+                        "Chave inteligente (Smart Key)",  
+                        "Assistente de arranque em subida (Hill Start Assist)", 
+                        "Cruise control", 
+                        "Controlo de pressão dos pneus",
+                        "Bancos aquecidos, punhos aquecidos",   
+                        "Marcha‑atrás (na versão DCT)",
+                        ]
+                    }
                 },
                 {
-                    name: "Peace Lily",
-                    image: "https://cdn.pixabay.com/photo/2019/06/12/14/14/peace-lilies-4269365_1280.jpg",
-                    description: "Removes mold spores and purifies the air.",
-                    cost: "$18"
+                    name: "CRF1100L Africa Twin",
+                    image: "https://www.honda.pt/content/dam/central/motorcycles/colour-picker/adventure/crf1100l_at/crf1100l_at_stnd_2025/nh-a86m_matte_ballistic_black_metallic/25YM_CRF1100_AfricaTwin_L1_MT_Studio_MatBallisticBlackMe_NH-A86_RHS.png/_jcr_content/renditions/c2_r.png",
+                    description: "A CRF1100L Africa Twin é a moto para as suas aventuras",
+                    cost: "$15625",
+                    specs: {
+                    displacement: "1.084 cc", 
+                    engineType: "Twin paralelo, 8 válvulas, 270°, SOHC, liquid‑cooled" , 
+                    maxPower: "75 kW @ 7.500 rpm (~101 CV)" , 
+                    maxTorque: "112 Nm @ 5.500 rpm" ,
+                    transmission: "6 velocidades, manual ou DCT (dual‑clutch)", 
+                    seatHeight: "850 / 870 mm (opção baixa: 825‑845 mm)" ,
+                    groundClearance: "250 mm" ,
+                    curbWeight: "231 kg (manual) / 242 kg (DCT)" ,
+                    fuelCapacity: "18.8 L" ,
+                    brakes: {
+                        front: "Discos hidráulicos duplos 310 mm, pinças 4 pistões" ,
+                        rear: "Disco 256 mm, 2-pistão"
+                    },
+                    suspension: {
+                        front: "Forquilha Showa 45 mm (com ajustes)",
+                        rear: "Pro-Link + amortecedor gas-charged, pré-carga ajustável" 
+                    },
+                    features: [
+                        "IMU de 6 eixos", 
+                        "Modos de condução (Urban, Tour, Gravel, Off-road, User)", 
+                        "ABS com modo off-road", 
+                        "Cruise control", 
+                        "Bluetooth / Apple CarPlay", 
+                        "Tanque grande para aventura"
+                    ]
+                    }
                 },
                 {
-                    name: "Boston Fern",
-                    image: "https://cdn.pixabay.com/photo/2020/04/30/19/52/boston-fern-5114414_1280.jpg",
-                    description: "Adds humidity to the air and removes toxins.",
-                    cost: "$20"
+                    name: "CB650R",
+                    image: "https://www.honda.pt/content/dam/central/motorcycles/colour-picker/street/cb650r/cb650r_stnd_ec_2024/r-381c_candy_chromosphere_red/24YM_CB650R_Studio_CANDY_CHROMOSPHERE_RED_E-clutch_RHS.png/_jcr_content/renditions/c2_r.png",
+                    description: "A CB650R é onde se encontra a pura magia dos quatro cilindros.",
+                    cost: "$9475",
+                    specs: {
+                    displacement: "649 cc", 
+                    engineType: "4 cilindros em linha, DOHC, 16 válvulas", 
+                    maxPower: "70 kW / 12.000 rpm (~95 CV)", 
+                    maxTorque: "63 Nm @ 9.500 rpm",
+                    transmission: "6 velocidades, E‑Clutch (embreagem electrónica)",
+                    seatHeight: "810 mm",
+                    curbWeight: "202.5 kg" , 
+                    fuelCapacity: "15.4 L",
+                    brakes: {
+                        front: "Dual discos 310 mm, pinças radiais 4-pistão",
+                        rear: "Disco 240 mm"
+                    },
+                    suspension: {
+                        front: "Forquilha Showa 41 mm SFF-BP",
+                        rear: "Monoshock com pré-carga ajustável"
+                    },
+                    frame: "Quadro de aço tipo diamante"
+                    }
                 },
                 {
-                    name: "Rubber Plant",
-                    image: "https://cdn.pixabay.com/photo/2020/02/15/11/49/flower-4850729_1280.jpg",
-                    description: "Easy to care for and effective at removing toxins.",
-                    cost: "$17"
-                },
-                {
-                    name: "Aloe Vera",
-                    image: "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
-                    description: "Purifies the air and has healing properties for skin.",
-                    cost: "$14"
+                    name: "CMX1100 Rebel",
+                    image: "https://www.honda.pt/content/dam/central/motorcycles/colour-picker/street/cmx1100_rebel/cmx1100_rebel_mt_2026/nh-c08m_matte_beta_silver_metallic/26YM_CMX1100_DCT_NH-C08M_MatBetaSliverMetalllic_RHS.png/jcr:content/renditions/m_r.png",
+                    description: "A CMX1100 Rebel foi construída para o levar até lá num estilo único street cruising.",
+                    cost: "$11300",
+                    specs: {
+                    displacement: "1.084 cc" ,
+                    engineType: "Twin paralelo, 8‑válvulas, SOHC, 270°, liquid‑cooled" ,
+                    maxPower: "64 kW @ 7.000 rpm" , 
+                    maxTorque: "98 Nm @ 4.750 rpm" ,
+                    seatHeight: "700 mm" ,
+                    curbWeight: "223 kg (MT) / 233 kg (DCT)" ,
+                    fuelCapacity: "13.6 L" ,
+                    brakes: {
+                        front: "Disco 330 mm com pinça radial 4 pistões",
+                        rear: "Disco 256 mm" 
+                    },
+                    suspension: {
+                        front: "Garfo 43 mm ajustável (pré-carga)" ,
+                        rear: "Amortecedores duplos ajustáveis" 
+                    },
+                    features: [
+                        "Controle de binário Honda (Honda Selectable Torque Control)",
+                        "Wheelie Control",
+                        "Modos de condução (Standard, Sport, Rain, User 1, User 2)",
+                        "Painel TFT 5″",
+                        "Cruise Control"
+                    ]
+                    }
                 }
+                ]
+
+        }, 
+        {category: "Yamaha",
+            motos: [
+               {
+                    name: "R9",
+                    image: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/YZF900R9/2025-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-001-03_Mobile.jpg",
+                    description: "A R9 é um produto da presença da Yamaha em competições ao mais alto nível",
+                    cost: "$18600",
+                    specs: {
+                        displacement: "890 cc",
+                        engineType: "Inline 4, DOHC, 4 válvulas por cilindro, liquid-cooled",
+                        maxPower: "123 kW @ 10.000 rpm",
+                        maxTorque: "98 Nm @ 8.500 rpm",
+                        seatHeight: "825 mm",
+                        curbWeight: "210 kg",
+                        fuelCapacity: "17 L",
+                        brakes: {
+                            front: "Disco duplo 320 mm com pinça radial 4 pistões",
+                            rear: "Disco 220 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 43 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "Controle de tração",
+                            "Modos de condução (Sport, Standard, Rain)",
+                            "Painel LCD",
+                            "ABS",
+                            "Quickshifter"
+                        ]
+                    }
+                },
+                {
+                    name: "Tenere 700",
+                    image: "https://as.sobrenet.pt/s/image/tsr/brandm/product/1920x1280/ifj3hcwjejkee3cfifhj154lfi2.jpg",
+                    description: "A Tenere 700 é a moto de aventura para trilhos e estrada",
+                    cost: "$10500",
+                    specs: {
+                        displacement: "689 cc",
+                        engineType: "Parallel-twin, DOHC, 4 válvulas por cilindro, liquid-cooled",
+                        maxPower: "54 kW @ 9.000 rpm",
+                        maxTorque: "68 Nm @ 6.500 rpm",
+                        seatHeight: "875 mm",
+                        curbWeight: "205 kg",
+                        fuelCapacity: "16 L",
+                        brakes: {
+                            front: "Disco duplo 282 mm com pinça de 4 pistões",
+                            rear: "Disco 245 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 43 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "ABS desconectável",
+                            "Controle de tração",
+                            "Painel LCD",
+                            "Modos de condução"
+                        ]
+                    }
+                },
+                {
+                    name: "XSR700",
+                    image: "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/XS700/2024-Yamaha-XS700-EU-Historic_White-360-Degrees-001-03_Mobile.jpg",
+                    description: "A XSR700 combina estilo retrô com performance moderna",
+                    cost: "$9500",
+                    specs: {
+                        displacement: "689 cc",
+                        engineType: "Parallel-twin, DOHC, 4 válvulas por cilindro, liquid-cooled",
+                        maxPower: "55 kW @ 8.750 rpm",
+                        maxTorque: "68 Nm @ 6.500 rpm",
+                        seatHeight: "835 mm",
+                        curbWeight: "186 kg",
+                        fuelCapacity: "14 L",
+                        brakes: {
+                            front: "Disco duplo 282 mm com pinça de 4 pistões",
+                            rear: "Disco 245 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 41 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "ABS",
+                            "Painel LCD",
+                            "Controle de tração",
+                            "Modos de condução"
+                        ]
+                    }
+                },
+                {
+                    name: "YZ250F",
+                    image: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/YZ250FSV/2025-Yamaha-YZ250FSV-EU-Monster_Black-360-Degrees-001-03_Mobile.jpg",
+                    description: "A YZ250F é a moto de motocross competitiva",
+                    cost: "$8500",
+                    specs: {
+                        displacement: "250 cc",
+                        engineType: "Single-cylinder, DOHC, liquid-cooled",
+                        maxPower: "29 kW @ 13.500 rpm",
+                        maxTorque: "27 Nm @ 12.500 rpm",
+                        seatHeight: "960 mm",
+                        curbWeight: "106 kg",
+                        fuelCapacity: "7.0 L",
+                        brakes: {
+                            front: "Disco 270 mm",
+                            rear: "Disco 245 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 48 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "Modos de potência",
+                            "Suspensão ajustável",
+                            "Painel digital",
+                            "Lightweight frame"
+                        ]
+                    }
+                },
+                {
+                    name: "MT-09",
+                    image: "https://www.yamaha-motor.eu/content/dam/yme/pt/35kw-models/2024-Yamaha-MT09DX-EU-Icon_Performance-360-Degrees-001-03.jpg",
+                    description: "A MT-09 é a naked com agressividade e performance",
+                    cost: "$11000",
+                    specs: {
+                        displacement: "889 cc",
+                        engineType: "Inline 3, DOHC, liquid-cooled",
+                        maxPower: "88 kW @ 10.000 rpm",
+                        maxTorque: "93 Nm @ 7.000 rpm",
+                        seatHeight: "820 mm",
+                        curbWeight: "193 kg",
+                        fuelCapacity: "14 L",
+                        brakes: {
+                            front: "Disco duplo 298 mm com pinça radial 4 pistões",
+                            rear: "Disco 245 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 41 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "ABS",
+                            "Controle de tração",
+                            "Modos de condução",
+                            "Painel TFT",
+                            "Quickshifter"
+                        ]
+                    }
+                },
+                {
+                    name: "Tracer 9",
+                    image: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09ATRS/2025-Yamaha-MT09ATRS-EU-Redline-360-Degrees-001-03_Mobile.jpg",
+                    description: "A Tracer 9 é a touring esportiva da Yamaha",
+                    cost: "$12.500",
+                    specs: {
+                        displacement: "889 cc",
+                        engineType: "Inline 3, DOHC, liquid-cooled",
+                        maxPower: "88 kW @ 10.000 rpm",
+                        maxTorque: "93 Nm @ 7.000 rpm",
+                        seatHeight: "825 mm",
+                        curbWeight: "193 kg",
+                        fuelCapacity: "18 L",
+                        brakes: {
+                            front: "Disco duplo 298 mm com pinça radial 4 pistões",
+                            rear: "Disco 245 mm"
+                        },
+                        suspension: {
+                            front: "Garfo telescópico invertido 41 mm",
+                            rear: "Monoamortecedor ajustável"
+                        },
+                        features: [
+                            "ABS",
+                            "Controle de tração",
+                            "Modos de condução",
+                            "Painel TFT",
+                            "Quickshifter"
+                        ]
+                    }
+                }
+            ]
+
+        },
+        {category: "Used",
+            motos: [
+                {
+                    name: "CFMoto 450MT",
+                    image: "https://www.carfind.co.za/dealer/dealerstock/11265/8_ID241d00e4-f5ec-4fab-9c41-43bbca88d872_thumb.jpg",
+                    description: "A 450MT é uma mota versátil. Faça offroad e onroad no melhor conforto.",
+                    cost: "$4500",
+                    specs: {
+                        power: "40 hp",
+                        torque: "42 Nm",
+                        weight: "175 kg",
+                        seatHeight: "820 mm",
+                        miles: "13200 kms"
+                    }
+                },
+                {
+                    name: "R9",
+                    image: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/YZF900R9/2025-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-001-03_Mobile.jpg",
+                    description: "A R9 é um produto da presença da Yamaha em competições ao mais alto nível",
+                    cost: "$18600",
+                    specs: {
+                        power: "50 hp",
+                        torque: "38 Nm",
+                        weight: "108 kg",
+                        seatHeight: "960 mm", 
+                        miles: "15000 kms"
+                    }
+                },
+            
+                
             ]
         },
-        {
-            category: "Aromatic Fragrant Plants",
-            plants: [
-                {
-                    name: "Lavender",
-                    image: "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    description: "Calming scent, used in aromatherapy.",
-                    cost: "$20"
-                },
-                {
-                    name: "Jasmine",
-                    image: "https://images.unsplash.com/photo-1592729645009-b96d1e63d14b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    description: "Sweet fragrance, promotes relaxation.",
-                    cost: "$18"
-                },
-                {
-                    name: "Rosemary",
-                    image: "https://cdn.pixabay.com/photo/2019/10/11/07/12/rosemary-4541241_1280.jpg",
-                    description: "Invigorating scent, often used in cooking.",
-                    cost: "$15"
-                },
-                {
-                    name: "Mint",
-                    image: "https://cdn.pixabay.com/photo/2016/01/07/18/16/mint-1126282_1280.jpg",
-                    description: "Refreshing aroma, used in teas and cooking.",
-                    cost: "$12"
-                },
-                {
-                    name: "Lemon Balm",
-                    image: "https://cdn.pixabay.com/photo/2019/09/16/07/41/balm-4480134_1280.jpg",
-                    description: "Citrusy scent, relieves stress and promotes sleep.",
-                    cost: "$14"
-                },
-                {
-                    name: "Hyacinth",
-                    image: "https://cdn.pixabay.com/photo/2019/04/07/20/20/hyacinth-4110726_1280.jpg",
-                    description: "Hyacinth is a beautiful flowering plant known for its fragrant.",
-                    cost: "$22"
-                }
-            ]
-        },
-        {
-            category: "Insect Repellent Plants",
-            plants: [
-                {
-                    name: "oregano",
-                    image: "https://cdn.pixabay.com/photo/2015/05/30/21/20/oregano-790702_1280.jpg",
-                    description: "The oregano plants contains compounds that can deter certain insects.",
-                    cost: "$10"
-                },
-                {
-                    name: "Marigold",
-                    image: "https://cdn.pixabay.com/photo/2022/02/22/05/45/marigold-7028063_1280.jpg",
-                    description: "Natural insect repellent, also adds color to the garden.",
-                    cost: "$8"
-                },
-                {
-                    name: "Geraniums",
-                    image: "https://cdn.pixabay.com/photo/2012/04/26/21/51/flowerpot-43270_1280.jpg",
-                    description: "Known for their insect-repelling properties while adding a pleasant scent.",
-                    cost: "$20"
-                },
-                {
-                    name: "Basil",
-                    image: "https://cdn.pixabay.com/photo/2016/07/24/20/48/tulsi-1539181_1280.jpg",
-                    description: "Repels flies and mosquitoes, also used in cooking.",
-                    cost: "$9"
-                },
-                {
-                    name: "Lavender",
-                    image: "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    description: "Calming scent, used in aromatherapy.",
-                    cost: "$20"
-                },
-                {
-                    name: "Catnip",
-                    image: "https://cdn.pixabay.com/photo/2015/07/02/21/55/cat-829681_1280.jpg",
-                    description: "Repels mosquitoes and attracts cats.",
-                    cost: "$13"
-                }
-            ]
-        },
-        {
-            category: "Medicinal Plants",
-            plants: [
-                {
-                    name: "Aloe Vera",
-                    image: "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
-                    description: "Soothing gel used for skin ailments.",
-                    cost: "$14"
-                },
-                {
-                    name: "Echinacea",
-                    image: "https://cdn.pixabay.com/photo/2014/12/05/03/53/echinacea-557477_1280.jpg",
-                    description: "Boosts immune system, helps fight colds.",
-                    cost: "$16"
-                },
-                {
-                    name: "Peppermint",
-                    image: "https://cdn.pixabay.com/photo/2017/07/12/12/23/peppermint-2496773_1280.jpg",
-                    description: "Relieves digestive issues and headaches.",
-                    cost: "$13"
-                },
-                {
-                    name: "Lemon Balm",
-                    image: "https://cdn.pixabay.com/photo/2019/09/16/07/41/balm-4480134_1280.jpg",
-                    description: "Calms nerves and promotes relaxation.",
-                    cost: "$14"
-                },
-                {
-                    name: "Chamomile",
-                    image: "https://cdn.pixabay.com/photo/2016/08/19/19/48/flowers-1606041_1280.jpg",
-                    description: "Soothes anxiety and promotes sleep.",
-                    cost: "$15"
-                },
-                {
-                    name: "Calendula",
-                    image: "https://cdn.pixabay.com/photo/2019/07/15/18/28/flowers-4340127_1280.jpg",
-                    description: "Heals wounds and soothes skin irritations.",
-                    cost: "$12"
-                }
-            ]
-        },
-        {
-            category: "Low Maintenance Plants",
-            plants: [
-                {
-                    name: "ZZ Plant",
-                    image: "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    description: "Thrives in low light and requires minimal watering.",
-                    cost: "$25"
-                },
-                {
-                    name: "Pothos",
-                    image: "https://cdn.pixabay.com/photo/2018/11/15/10/32/plants-3816945_1280.jpg",
-                    description: "Tolerates neglect and can grow in various conditions.",
-                    cost: "$10"
-                },
-                {
-                    name: "Snake Plant",
-                    image: "https://cdn.pixabay.com/photo/2021/01/22/06/04/snake-plant-5939187_1280.jpg",
-                    description: "Needs infrequent watering and is resilient to most pests.",
-                    cost: "$15"
-                },
-                {
-                    name: "Cast Iron Plant",
-                    image: "https://cdn.pixabay.com/photo/2017/02/16/18/04/cast-iron-plant-2072008_1280.jpg",
-                    description: "Hardy plant that tolerates low light and neglect.",
-                    cost: "$20"
-                },
-                {
-                    name: "Succulents",
-                    image: "https://cdn.pixabay.com/photo/2016/11/21/16/05/cacti-1846147_1280.jpg",
-                    description: "Drought-tolerant plants with unique shapes and colors.",
-                    cost: "$18"
-                },
-                {
-                    name: "Aglaonema",
-                    image: "https://cdn.pixabay.com/photo/2014/10/10/04/27/aglaonema-482915_1280.jpg",
-                    description: "Requires minimal care and adds color to indoor spaces.",
-                    cost: "$22"
-                }
-            ]
-        }
     ];
     const styleObj = {
-        backgroundColor: '#4CAF50',
+        backgroundColor: '#b81717',
         color: '#fff!important',
         padding: '15px',
         display: 'flex',
@@ -257,15 +433,26 @@ function ProductList({ onHomeClick }) {
         }));
     }
 
+    const handleMotosClick = (e) => {
+        e.preventDefault();
+        setShowMotos(!showMotos);
+    };
+
+    const handleBikeClick = (bike) => { 
+        setSelectedBike(bike);
+    }
     const handleCartClick = (e) => {
         e.preventDefault();
         setShowCart(true); // Set showCart to true when cart icon is clicked
     };
-    const handlePlantsClick = (e) => {
-        e.preventDefault();
-        setShowPlants(true); // Set showAboutUs to true when "About Us" link is clicked
-        setShowCart(false); // Hide the cart when navigating to About Us
-    };
+    
+
+    const handleScrollToCategory = (category) => {
+    const section = document.getElementById(category.toLowerCase());
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+};
 
     const handleContinueShopping = (e) => {
         e.preventDefault();
@@ -275,44 +462,59 @@ function ProductList({ onHomeClick }) {
     const calculateTotalQuantity = () => {
         return cartItems ? cartItems.reduce((total, item) => total + item.quantity, 0) : 0;
     };
+
+    if (selectedBike) {
+        return (
+            <BikeDetails 
+                bike={selectedBike}
+                onBack={() => setSelectedBike(null)}
+            />
+        );
+    }
     return (
         <div>
             <div className="navbar" style={styleObj}>
                 <div className="tag">
                     <div className="luxury">
-                        <img src="https://cdn.pixabay.com/photo/2020/08/05/13/12/eco-5465432_1280.png" alt="" />
+                        <img src="https://img.freepik.com/premium-vector/print-mn-letter-logo-design-your-name-brand_1002859-255.jpg" alt="" />
                         <a href="/" onClick={(e) => handleHomeClick(e)}>
                             <div>
-                                <h3 style={{ color: 'white' }}>Paradise Nursery</h3>
-                                <i style={{ color: 'white' }}>Where Green Meets Serenity</i>
+                                <h3 style={{ color: 'white' }}>MotoNomad</h3>
                             </div>
                         </a>
                     </div>
 
                 </div>
                 <div style={styleObjUl}>
-                    <div> <a href="#" onClick={(e) => handlePlantsClick(e)} style={styleA}>Plants</a></div>
-                    <div> <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}><h1 className='cart'><label className='cart_quantity_count' style={{zIndex:1,position:"fixed",fontSize:"1.5rem",cursor:"pointer"}}>{totalItems()}</label><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="IconChangeColor" height="68" width="68"><rect width="156" height="156" fill="none"></rect><circle cx="80" cy="216" r="12"></circle><circle cx="184" cy="216" r="12"></circle><path d="M42.3,72H221.7l-26.4,92.4A15.9,15.9,0,0,1,179.9,176H84.1a15.9,15.9,0,0,1-15.4-11.6L32.5,37.8A8,8,0,0,0,24.8,32H8" fill="none" stroke="#faf9f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" id="mainIconPathAttribute"></path></svg></h1></a></div>
+                    <div className="dropdown">
+                        <a href="#" onClick={(e) => { e.preventDefault(); handleMotosClick(e); }} style={styleA}>Motorcycles</a>
+                        <div className="dropdown-content">
+                            <a onClick={() => handleScrollToCategory('Honda')}>Honda </a>
+                            <a onClick={() => handleScrollToCategory('Yamaha')}>Yamaha </a>
+                            <a onClick={() => handleScrollToCategory('Used')}>Used </a>
+                        </div>
+                    </div>                    
+                    <div> <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}><h1 className='cart'><label className='cart_quantity_count' style={{zIndex:1,position:"fixed",fontSize:"1.5rem",cursor:"pointer"}}>{totalItems()}</label><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="IconChangeColor" height="68" width="68"><rect width="156" height="156" fill="none"></rect><circle cx="80" cy="216" r="12"></circle><circle cx="184" cy="216" r="12"></circle><path d="M42.3,72H221.7l-26.4,92.4A15.9,15.9,0,0,1,179.9,176H84.1a15.9,15.9,0,0,1-15.4-11.6L32.5,37.8A8,8,0,0,0,24.8,32H8" fill="none" stroke="#faf9f9" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" id="mainIconPathAttribute"></path></svg></h1></a></div>
                 </div>
             </div>
             {!showCart ? (
                 <div className="product-grid">
-                    {plantsArray.map((category, index)=> (
-                        <div key={index}>
+                    {motoArray.map((category, index)=> (
+                        <div key={index} id={category.category.toLowerCase()}>
                             <h1>{category.category}</h1>
                             <div className='product-list'>
-                                {category.plants.map((plant,plantIndex)=> (
-                                    <div className='product-card' key={plantIndex}>
-                                        <img className='product-image' src={plant.image} alt={plant.name}/>
-                                        <div className='product-title'>{plant.name}</div>
-                                        <div className='product-description'>{plant.description}</div>
-                                        <div className='product-cost'>{plant.cost}</div>
+                                {category.motos.map((moto,motoIndex)=> (
+                                    <div className='product-card' key={motoIndex} onClick={() => handleBikeClick(moto)} style={{cursor : "pointer"}}>
+                                        <img className='product-image' src={moto.image} alt={moto.name}/>
+                                        <div className='product-title'>{moto.name}</div>
+                                        <div className='product-description'>{moto.description}</div>
+                                        <div className='product-cost'>{moto.cost}</div>
                                         <button
-                                            className ={`product-button ${addedToCart[plant.name] ? 'added-to-cart' : ''}`}
-                                            onClick={() => handleAddToCart(plant)}
-                                            disabled={!!addedToCart[plant.name]}
-                                            >
-                                            {addedToCart[plant.name] ? "Added to Cart" : "Add To Cart"}
+                                            className ={`product-button ${addedToCart[moto.name] ? 'added-to-cart' : ''}`}
+                                            onClick={() => handleAddToCart(moto)}
+                                            disabled={!!addedToCart[moto.name]}
+                                        >
+                                            {addedToCart[moto.name] ? "Added to Cart" : "Add To Cart"}
                                         </button>
                                     </div>
                                 ))}

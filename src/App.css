@@ -19,7 +19,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('https://cdn.pixabay.com/photo/2017/07/13/08/59/greenhouse-2499758_1280.jpg');
+  background-image: url('https://cdn.pixabay.com/photo/2016/08/25/23/28/motorcycle-1620914_1280.jpg');
   background-size: 100% 100%;
   background-position: center;
   filter: brightness(0.8);
@@ -30,27 +30,25 @@
   justify-content: center;
   height: 100vh;
   width: 100vw;
- top: 100px;
+  top: 100px;
   backdrop-filter: blur(4px);
   background-color: rgba(0,0,0,0.5);
   gap: 20px;
 }
 
 .landing_content {
- margin-top: 430px;
-  margin-left: 100px;
-  transform: translate(-50%, -50%);
-  z-index: 1;
+  position: relative;
+  margin: 120px auto 0;
   text-align: center;
-  /* background-color: red; */
-  width: 400px;
-  height: 400px;
+  width: 320px;
+  height: 350px;
   display: flex;
   align-items: center;
   flex-direction: column;
   justify-content: center;
   gap: 10px;
 }
+
 
 .content p,
 .content h1 {
@@ -68,17 +66,17 @@
 
 .divider {
   width: 50px;
-  height: 2px;
-  background-color: #4caf50;
+  height: 10px;
+  background-color: #b81717;
   margin: 10px 0;
 }
 
 .get-started-button {
-  padding: 15px 25px;
+  padding: 25px 25px;
   font-size: 23px;
   border: none;
   border-radius: 5px;
-  background-color: #4caf50;
+  background-color: #b81717;
   color: white;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -86,7 +84,7 @@
 }
 
 .get-started-button:hover {
-  background-color: #45a049;
+  background-color: #b81717;
 }
 
 /* ProductList.css */
@@ -131,7 +129,7 @@
 
   .aboutus_container {
     margin-top: 20px; /* Adjust as needed */
-    width: 80%; /* Adjust as needed */
+    width: 20%; /* Adjust as needed */
   }
 }
 
@@ -142,6 +140,6 @@
   }
 
   .aboutus_container {
-    width: 90%; /* Adjust as needed */
+    width: 20%; /* Adjust as needed */
   }
 }
